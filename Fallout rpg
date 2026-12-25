@@ -1,0 +1,2644 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFTERFALL — The Wasteland Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0b0e0c;
+      --bg-panel: #141915;
+      --bg-panel-alt: #1a201b;
+      --bg-card: #1f2620;
+      --bg-slot: #121613;
+      --border: #2c362d;
+      --border-light: #3b493d;
+
+      --green-dark: #2c5223;
+      --green-mid: #437c33;
+      --green-bright: #66b84b;
+      --green-glow: rgba(102, 184, 75, 0.25);
+
+      --text-main: #e6ece6;
+      --text-muted: #98a699;
+      --text-dim: #667367;
+
+      --red: #d94a4a;
+      --yellow: #e3b82b;
+      --amber: #df8426;
+      --blue: #4b94dc;
+      --purple: #9e63d6;
+
+      --radius: 8px;
+      --radius-sm: 5px;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(70, 110, 55, 0.12), transparent 45%),
+        linear-gradient(180deg, #0d110e 0%, #090b09 100%);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+
+    /* App Shell */
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-bottom: 76px; /* space for mobile bottom nav */
+    }
+
+    /* Top Wasteland Header */
+    .top-banner {
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(11,14,12,0.94) 0%, rgba(18,24,19,0.78) 55%, rgba(11,14,12,0.95) 100%),
+        repeating-linear-gradient(45deg, #121713 0px, #121713 2px, #0f1310 2px, #0f1310 6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      overflow: hidden;
+    }
+
+    .top-banner-bg-silhouette {
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title h1 {
+      font-size: 26px;
+      line-height: 0.95;
+      font-weight: 700;
+      color: #f0f4ef;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      letter-spacing: 0.08em;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--green-bright);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 9px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--green-bright); color: var(--text-main); }
+
+    /* Stat HUD Pills */
+    .hud-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .hud-pill {
+      background: rgba(16, 20, 17, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .hud-pill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hud-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .hud-val {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .hud-sub {
+      font-size: 10px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-bar {
+      height: 4px;
+      background: #0c0f0d;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    .fill-hp { background: linear-gradient(90deg, #a82e2e, var(--red)); }
+    .fill-en { background: linear-gradient(90deg, #b58c17, var(--yellow)); }
+    .fill-rad { background: linear-gradient(90deg, #62a832, var(--amber)); }
+    .fill-xp { background: linear-gradient(90deg, var(--green-mid), var(--green-bright)); }
+    .fill-ep { background: linear-gradient(90deg, #3c752b, var(--green-bright)); }
+
+    /* Navigation Tabs */
+    .main-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(15, 19, 16, 0.97);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .nav-tab svg { width: 18px; height: 18px; }
+
+    .nav-tab.active {
+      background: linear-gradient(180deg, rgba(67, 124, 51, 0.38), rgba(44, 82, 35, 0.25));
+      color: #fff;
+      border: 1px solid rgba(102, 184, 75, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 20px);
+      background: var(--green-bright);
+      color: #091008;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 99px;
+      line-height: 14px;
+    }
+
+    /* Main Content Container */
+    .main-content {
+      padding: 12px;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.18s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Panel / Card System */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background: linear-gradient(180deg, #1d241e, #161c17);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #f2f6f2;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .panel-body {
+      padding: 12px 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #52993d, #366a28);
+      border-color: #6ab950;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #5ead47, #3f7a2f);
+      box-shadow: 0 0 12px var(--green-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border-light);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--green-bright);
+      background: #252e27;
+    }
+
+    .btn-danger {
+      background: rgba(168, 46, 46, 0.2);
+      border-color: rgba(217, 74, 74, 0.5);
+      color: #f59898;
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(168, 46, 46, 0.35); }
+
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-block { width: 100%; }
+
+    /* Grid Helpers */
+    .stack-md { display: flex; flex-direction: column; gap: 12px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Survivor Card */
+    .survivor-card-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .avatar-frame {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: #101411;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .survivor-meta h2 {
+      font-size: 20px;
+      line-height: 1.1;
+      color: #fff;
+    }
+    .survivor-role {
+      color: var(--green-bright);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .survivor-origin {
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .mini-attr-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-attr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .mini-attr-row span:first-child { color: var(--text-muted); }
+    .mini-attr-row span:last-child {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* EP Widget */
+    .ep-box {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ep-dots {
+      display: flex;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .ep-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #232b24;
+      border: 1px solid var(--border-light);
+    }
+    .ep-dot.filled {
+      background: var(--green-bright);
+      border-color: #9ae87e;
+      box-shadow: 0 0 6px var(--green-glow);
+    }
+
+    /* Location Cards */
+    .location-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .location-card {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .location-card:hover { border-color: var(--border-light); }
+    .location-card.selected {
+      border-color: var(--green-bright);
+      background: #1b241c;
+      box-shadow: 0 0 0 1px rgba(102, 184, 75, 0.35);
+    }
+
+    .location-thumb {
+      width: 100%;
+      height: 92px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: #0d100e;
+      flex-shrink: 0;
+    }
+
+    .location-info { flex: 1; min-width: 0; }
+    .location-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .location-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .risk-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .risk-low { background: rgba(74, 156, 56, 0.2); color: #84df6d; border: 1px solid rgba(102, 184, 75, 0.45); }
+    .risk-mod { background: rgba(223, 132, 38, 0.2); color: #f6b065; border: 1px solid rgba(223, 132, 38, 0.45); }
+    .risk-high { background: rgba(217, 74, 74, 0.2); color: #f28888; border: 1px solid rgba(217, 74, 74, 0.45); }
+
+    .location-desc {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin: 4px 0 8px;
+    }
+
+    .location-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cost-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .cost-tag {
+      background: #111512;
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Reward preview pills */
+    .reward-grid-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .reward-chip {
+      width: 46px;
+      height: 46px;
+      background: var(--bg-slot);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      position: relative;
+    }
+
+    /* Expedition Log Result */
+    .expedition-result {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: #101511;
+      border: 1px solid var(--green-mid);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .expedition-result.hurt { border-color: var(--amber); }
+
+    /* Inventory Grid & Inspector */
+    .inv-filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .filter-pill {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .filter-pill.active {
+      background: rgba(67, 124, 51, 0.3);
+      border-color: var(--green-bright);
+      color: #fff;
+    }
+
+    .inv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .inv-slot {
+      aspect-ratio: 1;
+      background: var(--bg-slot);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .inv-slot:hover { border-color: var(--border-light); }
+    .inv-slot.empty { cursor: default; opacity: 0.45; }
+
+    .inv-slot.rarity-uncommon { border-color: rgba(102, 184, 75, 0.45); }
+    .inv-slot.rarity-rare { border-color: rgba(75, 148, 220, 0.6); }
+    .inv-slot.rarity-epic { border-color: rgba(158, 99, 214, 0.65); }
+
+    .inv-slot.selected {
+      border-color: var(--green-bright);
+      box-shadow: 0 0 0 2px rgba(102, 184, 75, 0.35), inset 0 0 12px rgba(102, 184, 75, 0.15);
+      transform: scale(1.02);
+    }
+
+    .inv-qty {
+      position: absolute;
+      bottom: 3px;
+      right: 5px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 3px #000, 0 0 4px #000;
+    }
+
+    .inv-equipped-tag {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      background: var(--green-mid);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Rarity text */
+    .text-common { color: #b7c2b8; }
+    .text-uncommon { color: #79d25c; }
+    .text-rare { color: #6ab0f3; }
+    .text-epic { color: #be8af0; }
+
+    /* Inspector Card */
+    .inspector-preview {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .inspector-art {
+      width: 78px;
+      height: 78px;
+      background: var(--bg-slot);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #242c25;
+      font-size: 12px;
+    }
+    .stat-line:last-child { border-bottom: none; }
+
+    /* Character Tab */
+    .equip-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .equip-slot-card {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .equip-slot-card:hover { border-color: var(--border-light); }
+
+    .equip-slot-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--bg-slot);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .attr-train-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      gap: 10px;
+    }
+
+    /* Activity Feed & Goals */
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid #202721;
+      font-size: 12px;
+    }
+    .activity-item:last-child { border-bottom: none; }
+
+    .goal-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 5px 0;
+    }
+    .goal-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+    .goal-check.done {
+      background: var(--green-mid);
+      border-color: var(--green-bright);
+      color: #fff;
+    }
+
+    /* Modal / Mobile Inspector Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 6, 0.78);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+      animation: slideUp 0.18s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      left: 12px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(20, 26, 21, 0.96);
+      border: 1px solid var(--green-bright);
+      color: var(--text-main);
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+      max-width: 340px;
+      pointer-events: auto;
+      animation: fadeIn 0.18s ease;
+    }
+    .toast.warn { border-color: var(--amber); }
+
+    /* Footer */
+    .status-footer {
+      margin: 14px 12px 0;
+      padding: 8px 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .online-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--green-bright);
+      border-radius: 50%;
+      margin-right: 5px;
+      box-shadow: 0 0 6px var(--green-bright);
+    }
+
+    /* Responsive Desktop Expansion */
+    @media (min-width: 640px) {
+      .hud-stats { grid-template-columns: repeat(6, 1fr); }
+      .inv-grid { grid-template-columns: repeat(6, 1fr); }
+      .location-card { flex-direction: row; align-items: stretch; }
+      .location-thumb { width: 170px; height: auto; min-height: 100px; }
+      .modal-backdrop { align-items: center; }
+    }
+
+    @media (min-width: 920px) {
+      .app-shell { padding-bottom: 24px; }
+
+      .top-banner { padding: 14px 20px; }
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .hud-stats {
+        flex: 1;
+        max-width: 760px;
+      }
+
+      /* Move nav from bottom bar to tactical desktop tab strip */
+      .main-nav {
+        position: static;
+        background: var(--bg-panel);
+        border-top: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 20px;
+        display: flex;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .nav-tab {
+        flex-direction: row;
+        padding: 8px 18px;
+        font-size: 14px;
+        gap: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-panel-alt);
+      }
+      .nav-badge {
+        position: static;
+        margin-left: 2px;
+      }
+
+      .main-content { padding: 16px 20px; }
+
+      /* Desktop Multi-Column Layouts matching concept art */
+      .desktop-grid-overview {
+        display: grid;
+        grid-template-columns: 270px 1fr 290px;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .desktop-grid-explore {
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .desktop-grid-inventory {
+        display: grid;
+        grid-template-columns: 260px 1fr 310px;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .desktop-grid-character {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .inv-grid { grid-template-columns: repeat(6, 1fr); }
+      .overview-loc-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .mobile-only { display: none !important; }
+      .desktop-only { display: block !important; }
+    }
+
+    @media (max-width: 919px) {
+      .desktop-only { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER & HUD -->
+    <header class="top-banner">
+      <div class="header-inner">
+        <div class="brand-row">
+          <div class="brand-title">
+            <h1>AFTERFALL</h1>
+            <span class="brand-sub">The Wasteland Network</span>
+          </div>
+          <div class="header-actions mobile-only">
+            <button class="icon-btn" onclick="openModal('workshopModal')">🛠 Craft</button>
+            <button class="icon-btn" onclick="openModal('traderModal')">⚖ Trader</button>
+            <button class="icon-btn" onclick="openModal('helpModal')">?</button>
+          </div>
+        </div>
+
+        <div class="hud-stats" id="hudStats">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="header-actions desktop-only">
+          <button class="icon-btn" onclick="openModal('workshopModal')">🛠 Workshop</button>
+          <button class="icon-btn" onclick="openModal('traderModal')">⚖ Trader</button>
+          <button class="icon-btn" onclick="openModal('helpModal')">? System</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <button class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Overview</span>
+      </button>
+      <button class="nav-tab" data-tab="explore" onclick="switchTab('explore')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>Explore</span>
+        <span class="nav-badge" id="navEpBadge">5</span>
+      </button>
+      <button class="nav-tab" data-tab="character" onclick="switchTab('character')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Character</span>
+        <span class="nav-badge" id="navSpBadge" style="display:none">0</span>
+      </button>
+      <button class="nav-tab" data-tab="inventory" onclick="switchTab('inventory')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+        <span>Inventory</span>
+      </button>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- OVERVIEW TAB -->
+      <section id="tab-overview" class="tab-pane active"></section>
+
+      <!-- EXPLORE TAB -->
+      <section id="tab-explore" class="tab-pane"></section>
+
+      <!-- CHARACTER TAB -->
+      <section id="tab-character" class="tab-pane"></section>
+
+      <!-- INVENTORY TAB -->
+      <section id="tab-inventory" class="tab-pane"></section>
+    </main>
+
+    <!-- STATUS FOOTER -->
+    <footer class="status-footer">
+      <div><span class="online-dot"></span>Welcome to Afterfall. Explore, survive and rebuild.</div>
+      <div><span id="footerClock">15 Apr 2035</span> &bull; Server Online</div>
+    </footer>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- MOBILE ITEM INSPECTOR MODAL -->
+  <div class="modal-backdrop" id="itemModal" onclick="closeModalOnBackdrop(event, 'itemModal')">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div class="panel-title">Item Details</div>
+        <button class="icon-btn" onclick="closeModal('itemModal')">✕ Close</button>
+      </div>
+      <div class="panel-body" id="mobileInspectorBody"></div>
+    </div>
+  </div>
+
+  <!-- WORKSHOP MODAL -->
+  <div class="modal-backdrop" id="workshopModal" onclick="closeModalOnBackdrop(event, 'workshopModal')">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div class="panel-title">🛠 Field Workshop</div>
+        <button class="icon-btn" onclick="closeModal('workshopModal')">✕ Close</button>
+      </div>
+      <div class="panel-body" id="workshopBody"></div>
+    </div>
+  </div>
+
+  <!-- TRADER MODAL -->
+  <div class="modal-backdrop" id="traderModal" onclick="closeModalOnBackdrop(event, 'traderModal')">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div class="panel-title">⚖ Wasteland Trader</div>
+        <button class="icon-btn" onclick="closeModal('traderModal')">✕ Close</button>
+      </div>
+      <div class="panel-body" id="traderBody"></div>
+    </div>
+  </div>
+
+  <!-- HELP / SYSTEM MODAL -->
+  <div class="modal-backdrop" id="helpModal" onclick="closeModalOnBackdrop(event, 'helpModal')">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div class="panel-title">⚙ Wasteland Terminal</div>
+        <button class="icon-btn" onclick="closeModal('helpModal')">✕ Close</button>
+      </div>
+      <div class="panel-body stack-md">
+        <p style="color:var(--text-muted);font-size:13px;">
+          <strong>Afterfall</strong> saves your progress automatically in your browser. Energy regenerates <strong>+1 every 5 minutes</strong> and Expedition Points regenerate <strong>+1 every 20 minutes</strong>, even while offline.
+        </p>
+        <div class="panel" style="background:var(--bg-panel-alt);">
+          <div class="panel-body stack-sm">
+            <div style="font-weight:600;font-size:13px;">Prototype Testing Controls</div>
+            <p style="font-size:12px;color:var(--text-muted);">Need more points immediately to test expeditions or loot rolls?</p>
+            <button class="btn btn-primary btn-sm" onclick="demoRefill()">⚡ Refill Energy & Expedition Points</button>
+            <button class="btn btn-danger btn-sm" onclick="resetGame()">🗑 Reset Save Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. CUSTOM SVG ARTWORK (Post-Apocalyptic Items & Locations)
+    // =========================================================
+    const SVGS = {
+      survivor: `<svg viewBox="0 0 80 80" width="100%" height="100%">
+        <defs><linearGradient id="bgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a332b"/><stop offset="100%" stop-color="#111512"/></linearGradient></defs>
+        <rect width="80" height="80" fill="url(#bgS)"/>
+        <path d="M12 80 C14 57 26 52 40 52 C54 52 66 57 68 80 Z" fill="#2c241d" stroke="#46392e" stroke-width="1.5"/>
+        <path d="M24 54 L40 66 L56 54" fill="none" stroke="#59493b" stroke-width="2"/>
+        <circle cx="40" cy="33" r="14" fill="#c79b7e"/>
+        <path d="M25 31 C25 18 33 14 41 14 C50 14 56 20 55 32 C52 25 46 22 39 22 C31 22 28 26 25 31 Z" fill="#2a221d"/>
+        <path d="M28 38 C28 48 34 52 40 52 C46 52 52 48 52 38 C49 43 45 45 40 45 C35 45 31 43 28 38 Z" fill="#3a2f28" opacity="0.85"/>
+        <rect x="33" y="30" width="5" height="2.2" rx="1" fill="#1d1814"/>
+        <rect x="43" y="30" width="5" height="2.2" rx="1" fill="#1d1814"/>
+        <path d="M36 42 Q40 44 44 42" stroke="#7d5642" stroke-width="1.5" fill="none"/>
+      </svg>`,
+
+      loc_relay: `<svg viewBox="0 0 240 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#222a24"/><stop offset="100%" stop-color="#4e584a"/></linearGradient></defs>
+        <rect width="240" height="120" fill="url(#sky1)"/>
+        <path d="M0 95 L55 82 L110 90 L180 78 L240 88 L240 120 L0 120 Z" fill="#1a201b"/>
+        <rect x="135" y="68" width="60" height="32" fill="#2b312c" stroke="#141815"/>
+        <rect x="143" y="75" width="14" height="10" fill="#141815"/>
+        <path d="M72 98 L85 20 L98 98 M76 74 L94 74 M79 52 L91 52 M81 36 L89 36" stroke="#424a43" stroke-width="2.5" fill="none"/>
+        <circle cx="85" cy="18" r="3" fill="#d9534f"/>
+        <circle cx="72" cy="40" r="6" fill="#5e685f" stroke="#222823"/>
+        <circle cx="99" cy="48" r="5" fill="#5e685f" stroke="#222823"/>
+        <rect x="15" y="96" width="210" height="24" fill="#131714"/>
+      </svg>`,
+
+      loc_service: `<svg viewBox="0 0 240 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b241d"/><stop offset="100%" stop-color="#5d4c3b"/></linearGradient></defs>
+        <rect width="240" height="120" fill="url(#sky2)"/>
+        <path d="M0 92 L240 92 L240 120 L0 120 Z" fill="#1a1714"/>
+        <rect x="38" y="42" width="148" height="10" fill="#3a332d" stroke="#1d1814"/>
+        <rect x="52" y="52" width="7" height="42" fill="#4f453c"/>
+        <rect x="108" y="52" width="7" height="42" fill="#4f453c"/>
+        <rect x="164" y="52" width="7" height="42" fill="#4f453c"/>
+        <rect x="74" y="70" width="14" height="22" rx="2" fill="#70352a"/>
+        <rect x="130" y="70" width="14" height="22" rx="2" fill="#70352a"/>
+        <rect x="195" y="78" width="32" height="15" rx="3" fill="#5b4032"/>
+        <circle cx="203" cy="94" r="5" fill="#121212"/><circle cx="220" cy="94" r="5" fill="#121212"/>
+      </svg>`,
+
+      loc_waystation: `<svg viewBox="0 0 240 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191b1f"/><stop offset="100%" stop-color="#3c4246"/></linearGradient></defs>
+        <rect width="240" height="120" fill="url(#sky3)"/>
+        <polygon points="30,98 44,32 135,38 152,65 182,62 195,98" fill="#2c3033" stroke="#15171a"/>
+        <polygon points="56,94 64,48 92,50 96,94" fill="#141618"/>
+        <polygon points="108,94 112,52 136,54 140,94" fill="#141618"/>
+        <path d="M12 100 L65 86 L120 96 L185 84 L235 100 L240 120 L0 120 Z" fill="#161816"/>
+        <circle cx="195" cy="28" r="14" fill="#c7cfa8" opacity="0.25"/>
+      </svg>`,
+
+      // Item Icons (inspired by the item sprite sheet)
+      jacket: `<svg viewBox="0 0 48 48"><path d="M14 9 L20 6 L24 10 L28 6 L34 9 L41 18 L36 39 L29 38 L29 22 L28 41 L20 41 L19 22 L19 38 L12 39 L7 18 Z" fill="#5e432c" stroke="#221810" stroke-width="1.8"/><line x1="24" y1="11" x2="24" y2="41" stroke="#2d2015" stroke-width="1.8"/><rect x="14" y="26" width="5" height="6" fill="#463120" stroke="#221810"/><rect x="29" y="26" width="5" height="6" fill="#463120" stroke="#221810"/></svg>`,
+      vest: `<svg viewBox="0 0 48 48"><path d="M13 8 L19 8 L21 15 L27 15 L29 8 L35 8 L38 20 L35 40 L13 40 L10 20 Z" fill="#3a3d35" stroke="#181a16" stroke-width="1.8"/><rect x="15" y="22" width="7" height="7" fill="#2a2d27" stroke="#141613"/><rect x="26" y="22" width="7" height="7" fill="#2a2d27" stroke="#141613"/><rect x="15" y="31" width="18" height="6" fill="#2a2d27" stroke="#141613"/></svg>`,
+      backpack: `<svg viewBox="0 0 48 48"><rect x="12" y="11" width="24" height="30" rx="6" fill="#4d5432" stroke="#1c2012" stroke-width="1.8"/><path d="M18 11 L18 7 L30 7 L30 11" fill="none" stroke="#313620" stroke-width="2.5"/><rect x="15" y="21" width="18" height="14" rx="3" fill="#3e4427" stroke="#1c2012"/><line x1="12" y1="18" x2="36" y2="18" stroke="#252917" stroke-width="2"/></svg>`,
+      helmet: `<svg viewBox="0 0 48 48"><path d="M8 29 C8 16 16 10 24 10 C32 10 40 16 40 29 L42 32 L6 32 Z" fill="#4c524b" stroke="#1a1d19" stroke-width="1.8"/><path d="M16 32 L19 41 L29 41 L32 32" fill="none" stroke="#3b3026" stroke-width="2.5"/></svg>`,
+      gasmask: `<svg viewBox="0 0 48 48"><path d="M14 13 C14 9 34 9 34 13 L37 29 L29 39 L19 39 L11 29 Z" fill="#323634" stroke="#141615" stroke-width="1.8"/><rect x="15" y="16" width="8" height="7" rx="2" fill="#70827a" stroke="#141615"/><rect x="25" y="16" width="8" height="7" rx="2" fill="#70827a" stroke="#141615"/><circle cx="14" cy="34" r="5" fill="#232624" stroke="#111"/><circle cx="34" cy="34" r="5" fill="#232624" stroke="#111"/><circle cx="24" cy="30" r="4" fill="#4a4f4c" stroke="#111"/></svg>`,
+      hood: `<svg viewBox="0 0 48 48"><path d="M24 6 C14 8 10 18 9 36 L17 41 L31 41 L39 36 C38 18 34 8 24 6 Z" fill="#3f3a37" stroke="#191614" stroke-width="1.8"/><circle cx="24" cy="23" r="8" fill="#18191a"/><circle cx="21" cy="22" r="2.2" fill="#6b786a"/><circle cx="27" cy="22" r="2.2" fill="#6b786a"/></svg>`,
+      medkit: `<svg viewBox="0 0 48 48"><rect x="7" y="13" width="34" height="24" rx="4" fill="#a83232" stroke="#2e1010" stroke-width="1.8"/><path d="M19 13 L19 9 L29 9 L29 13" fill="none" stroke="#612020" stroke-width="2.5"/><rect x="21" y="18" width="6" height="14" fill="#f0f2ef"/><rect x="17" y="22" width="14" height="6" fill="#f0f2ef"/></svg>`,
+      bandage: `<svg viewBox="0 0 48 48"><rect x="9" y="15" width="30" height="18" rx="6" fill="#cfc9bc" stroke="#3c3832" stroke-width="1.8"/><ellipse cx="17" cy="24" rx="4" ry="8" fill="#b4ada0" stroke="#3c3832"/><rect x="27" y="19" width="3" height="10" fill="#b33838"/><rect x="23.5" y="22.5" width="10" height="3" fill="#b33838"/></svg>`,
+      painrelief: `<svg viewBox="0 0 48 48"><rect x="15" y="14" width="18" height="25" rx="3" fill="#9c5a22" stroke="#2c1a0a" stroke-width="1.8"/><rect x="14" y="9" width="20" height="6" rx="1" fill="#d3cfc6" stroke="#35322d"/><rect x="17" y="21" width="14" height="11" fill="#e8e4da"/></svg>`,
+      energydrink: `<svg viewBox="0 0 48 48"><rect x="16" y="10" width="16" height="29" rx="3" fill="#1e5394" stroke="#0d2342" stroke-width="1.8"/><polygon points="26,15 20,25 24,25 22,34 29,23 25,23" fill="#68c6ff"/><rect x="17" y="8" width="14" height="3" fill="#9ea8b2"/></svg>`,
+      water: `<svg viewBox="0 0 48 48"><path d="M18 12 L18 8 L30 8 L30 12 L33 17 L33 39 L15 39 L15 17 Z" fill="#5aa0d6" stroke="#183650" stroke-width="1.8"/><rect x="16" y="22" width="16" height="8" fill="#2c6391"/><path d="M24 23 C22 26 21 28 24 29 C27 28 26 26 24 23 Z" fill="#d6f0ff"/></svg>`,
+      food: `<svg viewBox="0 0 48 48"><rect x="13" y="11" width="22" height="27" rx="3" fill="#b38c38" stroke="#3b2d10" stroke-width="1.8"/><ellipse cx="24" cy="11" rx="11" ry="3" fill="#8b9499" stroke="#2c3033"/><rect x="14" y="17" width="20" height="14" fill="#c94b36"/></svg>`,
+      scrap: `<svg viewBox="0 0 48 48"><polygon points="8,24 22,14 40,20 26,31" fill="#6c757d" stroke="#1e2226" stroke-width="1.6"/><polygon points="10,31 24,21 41,27 26,38" fill="#545b61" stroke="#1e2226" stroke-width="1.6"/></svg>`,
+      wire: `<svg viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="15" ry="11" fill="none" stroke="#b56733" stroke-width="4"/><ellipse cx="24" cy="24" rx="12" ry="8" fill="none" stroke="#d4844a" stroke-width="2"/><ellipse cx="24" cy="24" rx="9" ry="5.5" fill="none" stroke="#8c4c21" stroke-width="2"/></svg>`,
+      gear: `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="12" fill="#6c665d" stroke="#1f1d1a" stroke-width="2"/><circle cx="24" cy="24" r="5" fill="#141815"/><path d="M22 7 L26 7 L27 12 L21 12 Z M22 36 L26 36 L27 41 L21 41 Z M7 22 L7 26 L12 27 L12 21 Z M36 22 L36 26 L41 27 L41 21 Z" fill="#6c665d" stroke="#1f1d1a"/></svg>`,
+      circuit: `<svg viewBox="0 0 48 48"><rect x="10" y="13" width="28" height="22" rx="2" fill="#236339" stroke="#0d2616" stroke-width="1.8"/><rect x="18" y="19" width="12" height="10" fill="#1c201e" stroke="#6c757d"/><path d="M13 18 L18 18 M13 24 L18 24 M30 18 L35 18 M30 28 L35 28" stroke="#d1b454" stroke-width="1.5"/></svg>`,
+      pistol: `<svg viewBox="0 0 48 48"><path d="M11 16 L36 16 L36 23 L23 23 L19 36 L12 36 L15 23 L11 23 Z" fill="#5e6469" stroke="#1b1e20" stroke-width="1.8"/><rect x="13" y="24" width="5" height="10" fill="#323638"/></svg>`,
+      crowbar: `<svg viewBox="0 0 48 48"><path d="M14 38 L31 12 C34 8 38 11 36 16" fill="none" stroke="#99342d" stroke-width="4.5" stroke-linecap="round"/><path d="M14 38 L10 41" stroke="#5b6166" stroke-width="4" stroke-linecap="round"/></svg>`,
+      rifle: `<svg viewBox="0 0 48 48"><path d="M6 27 L14 23 L32 19 L42 18 L42 21 L32 23 L28 33 L24 33 L26 24 L16 27 L10 34 L6 32 Z" fill="#464b4e" stroke="#181a1b" stroke-width="1.6"/><path d="M6 28 L14 24 L16 28 L10 34 Z" fill="#6b4229"/></svg>`,
+      knife: `<svg viewBox="0 0 48 48"><path d="M11 37 L21 27" stroke="#473c33" stroke-width="5" stroke-linecap="round"/><path d="M20 28 L37 11 L33 22 L23 30 Z" fill="#8b9499" stroke="#1f2326" stroke-width="1.5"/></svg>`,
+      dogtag: `<svg viewBox="0 0 48 48"><path d="M19 10 C19 6 29 6 29 10 L29 15" fill="none" stroke="#7d878d" stroke-width="1.6" stroke-dasharray="2 2"/><rect x="15" y="15" width="18" height="24" rx="4" fill="#777f85" stroke="#222629" stroke-width="1.8"/><line x1="19" y1="23" x2="29" y2="23" stroke="#393e42" stroke-width="1.8"/><line x1="19" y1="28" x2="27" y2="28" stroke="#393e42" stroke-width="1.8"/></svg>`,
+      amber: `<svg viewBox="0 0 48 48"><polygon points="24,7 36,16 33,35 22,41 13,31 15,15" fill="#d98c24" stroke="#4a2b07" stroke-width="1.8"/><polygon points="24,10 31,18 26,33 18,29" fill="#f3b848" opacity="0.6"/></svg>`,
+      radaway: `<svg viewBox="0 0 48 48"><rect x="17" y="14" width="14" height="24" rx="3" fill="#4aa638" stroke="#163810" stroke-width="1.8"/><rect x="19" y="9" width="10" height="5" fill="#636b65"/><circle cx="24" cy="26" r="4" fill="#d9f77e"/></svg>`
+    };
+
+    // =========================================================
+    // 2. GAME DATABASE (Items, Locations, Recipes)
+    // =========================================================
+    const ITEMS = {
+      reinforced_jacket: {
+        id: 'reinforced_jacket', name: 'Reinforced Jacket', category: 'equipment', slot: 'armor',
+        rarity: 'rare', icon: 'jacket', weight: 2.5, value: 320,
+        stats: { armor: 15, drPct: 5, maxHpBonus: 10 },
+        desc: 'A thick stitched leather jacket reinforced with scrap plates against wasteland hazards.'
+      },
+      tactical_vest: {
+        id: 'tactical_vest', name: 'Tactical Plate Vest', category: 'equipment', slot: 'armor',
+        rarity: 'epic', icon: 'vest', weight: 4.2, value: 640,
+        stats: { armor: 28, drPct: 12, maxHpBonus: 20 },
+        desc: 'Pre-war modular rig packed with ceramic inserts and utility pouches.'
+      },
+      tactical_pack: {
+        id: 'tactical_pack', name: 'Tactical Backpack', category: 'equipment', slot: 'utility',
+        rarity: 'uncommon', icon: 'backpack', weight: 1.4, value: 210,
+        stats: { extraSlots: 10, lootBonusPct: 8 },
+        desc: 'Heavy-duty olive rucksack that expands carrying capacity and loot organization.'
+      },
+      steel_helmet: {
+        id: 'steel_helmet', name: 'Steel Combat Helmet', category: 'equipment', slot: 'head',
+        rarity: 'uncommon', icon: 'helmet', weight: 1.6, value: 180,
+        stats: { armor: 8, drPct: 3 },
+        desc: 'Dented military surplus helmet that still turns shrapnel and blunt blows.'
+      },
+      gas_mask: {
+        id: 'gas_mask', name: 'Dual-Filter Gas Mask', category: 'equipment', slot: 'head',
+        rarity: 'rare', icon: 'gasmask', weight: 1.1, value: 290,
+        stats: { armor: 5, radResistPct: 35 },
+        desc: 'Sealed respirator that drastically reduces radiation intake in contaminated zones.'
+      },
+      combat_knife: {
+        id: 'combat_knife', name: 'Serrated Combat Knife', category: 'equipment', slot: 'weapon',
+        rarity: 'common', icon: 'knife', weight: 0.6, value: 95,
+        stats: { powerBonus: 4 },
+        desc: 'Reliable carbon-steel blade for close-quarters scavenging defense.'
+      },
+      crowbar: {
+        id: 'crowbar', name: 'Iron Crowbar', category: 'equipment', slot: 'weapon',
+        rarity: 'uncommon', icon: 'crowbar', weight: 2.1, value: 165,
+        stats: { powerBonus: 7, lootBonusPct: 5 },
+        desc: 'Pries open locked supply crates and cracks skulls with equal efficiency.'
+      },
+      pistol_9mm: {
+        id: 'pistol_9mm', name: '9mm Sidearm', category: 'equipment', slot: 'weapon',
+        rarity: 'rare', icon: 'pistol', weight: 1.2, value: 380,
+        stats: { powerBonus: 12 },
+        desc: 'Well-oiled pre-war service pistol. Keeps raiders at a safe distance.'
+      },
+      scrap_ak: {
+        id: 'scrap_ak', name: 'Wasteland AK Rifle', category: 'equipment', slot: 'weapon',
+        rarity: 'epic', icon: 'rifle', weight: 3.6, value: 780,
+        stats: { powerBonus: 22, drPct: 4 },
+        desc: 'Rugged automatic rifle held together with wire and sheer grit. Fearsome stopping power.'
+      },
+      medkit: {
+        id: 'medkit', name: 'Field Medkit', category: 'consumable', rarity: 'rare', icon: 'medkit',
+        weight: 0.8, value: 140,
+        effects: { hp: 45, rad: -5 },
+        desc: 'Trauma kit containing antiseptics, sutures, and coagulants. Restores 45 Health and 5% Radiation.'
+      },
+      bandage: {
+        id: 'bandage', name: 'Clean Bandage', category: 'consumable', rarity: 'common', icon: 'bandage',
+        weight: 0.2, value: 35,
+        effects: { hp: 18 },
+        desc: 'Sterile gauze wrap to patch minor cuts and abrasions. Restores 18 Health.'
+      },
+      pain_relief: {
+        id: 'pain_relief', name: 'Pain Relief Pills', category: 'consumable', rarity: 'uncommon', icon: 'painrelief',
+        weight: 0.2, value: 65,
+        effects: { hp: 25, energy: 10 },
+        desc: 'Amber bottle of strong analgesics. Restores 25 Health and +10 Energy.'
+      },
+      rad_purge: {
+        id: 'rad_purge', name: 'Rad-Purge Serum', category: 'consumable', rarity: 'rare', icon: 'radaway',
+        weight: 0.3, value: 130,
+        effects: { rad: -20 },
+        desc: 'Chemical chelator that flushes isotopes from the bloodstream (-20% Radiation).'
+      },
+      energy_drink: {
+        id: 'energy_drink', name: 'Volt Energy Can', category: 'consumable', rarity: 'uncommon', icon: 'energydrink',
+        weight: 0.3, value: 75,
+        effects: { energy: 25 },
+        desc: 'Preserved high-caffeine stimulant. Instantly restores +25 Energy.'
+      },
+      water: {
+        id: 'water', name: 'Purified Water', category: 'consumable', rarity: 'common', icon: 'water',
+        weight: 0.5, value: 30,
+        effects: { energy: 12, rad: -3 },
+        desc: 'Filtered drinking water. Restores +12 Energy and reduces Radiation by 3%.'
+      },
+      canned_food: {
+        id: 'canned_food', name: 'Canned Ration', category: 'consumable', rarity: 'common', icon: 'food',
+        weight: 0.6, value: 40,
+        effects: { hp: 12, energy: 15 },
+        desc: 'Hearty pre-war stew. Restores 12 Health and +15 Energy.'
+      },
+      scrap_metal: {
+        id: 'scrap_metal', name: 'Scrap Metal', category: 'material', rarity: 'common', icon: 'scrap',
+        weight: 0.5, value: 18,
+        desc: 'Salvaged sheet steel and iron fragments used in workshop crafting.'
+      },
+      copper_wire: {
+        id: 'copper_wire', name: 'Copper Wire', category: 'material', rarity: 'common', icon: 'wire',
+        weight: 0.3, value: 24,
+        desc: 'Spools of salvageable conductive wiring stripped from dead relays.'
+      },
+      scrap_gear: {
+        id: 'scrap_gear', name: 'Machine Gear', category: 'material', rarity: 'uncommon', icon: 'gear',
+        weight: 0.4, value: 42,
+        desc: 'Precision-milled steel cog essential for weapon and armor upgrades.'
+      },
+      circuit_board: {
+        id: 'circuit_board', name: 'Circuit Board', category: 'material', rarity: 'rare', icon: 'circuit',
+        weight: 0.2, value: 85,
+        desc: 'Intact pre-war electronics module sought after by Tinkerers and Traders.'
+      },
+      dog_tag: {
+        id: 'dog_tag', name: 'Old Dog Tag', category: 'valuable', rarity: 'uncommon', icon: 'dogtag',
+        weight: 0.1, value: 110,
+        desc: 'Stamped metal tag from the old network militia. Traders pay well for these.'
+      },
+      amber_shard: {
+        id: 'amber_shard', name: 'Irradiated Amber', category: 'valuable', rarity: 'epic', icon: 'amber',
+        weight: 0.2, value: 260,
+        desc: 'Crystallized wasteland resin pulsing with faint warmth. Highly prized by collectors.'
+      }
+    };
+
+    const LOCATIONS = [
+      {
+        id: 'relay',
+        name: 'Roadside Relay',
+        risk: 'Low Risk',
+        riskClass: 'risk-low',
+        art: 'loc_relay',
+        epCost: 1,
+        energyCost: 10,
+        xpRange: [25, 40],
+        creditRange: [35, 75],
+        dangerChance: 0.22,
+        dmgRange: [4, 9],
+        radChance: 0.10,
+        radAmount: 2,
+        desc: 'An old communications relay. Useful electronics and scrap may be found here.',
+        encounters: 'Lone scavengers, loose wiring and rusted fences.',
+        lootTable: [
+          { id: 'scrap_metal', qty: [2, 4], weight: 35 },
+          { id: 'copper_wire', qty: [1, 3], weight: 28 },
+          { id: 'circuit_board', qty: [1, 1], weight: 15 },
+          { id: 'energy_drink', qty: [1, 1], weight: 12 },
+          { id: 'combat_knife', qty: [1, 1], weight: 6 },
+          { id: 'reinforced_jacket', qty: [1, 1], weight: 4 }
+        ]
+      },
+      {
+        id: 'service_stop',
+        name: 'Abandoned Service Stop',
+        risk: 'Moderate Risk',
+        riskClass: 'risk-mod',
+        art: 'loc_service',
+        epCost: 1,
+        energyCost: 15,
+        xpRange: [40, 65],
+        creditRange: [60, 120],
+        dangerChance: 0.42,
+        dmgRange: [8, 16],
+        radChance: 0.30,
+        radAmount: 4,
+        desc: 'A fallen service station. Supplies, clean water and danger await.',
+        encounters: 'Armed raiders, unstable fuel tanks and toxic residue.',
+        lootTable: [
+          { id: 'water', qty: [1, 2], weight: 26 },
+          { id: 'canned_food', qty: [1, 2], weight: 20 },
+          { id: 'bandage', qty: [1, 2], weight: 18 },
+          { id: 'scrap_gear', qty: [1, 2], weight: 14 },
+          { id: 'pain_relief', qty: [1, 1], weight: 10 },
+          { id: 'medkit', qty: [1, 1], weight: 6 },
+          { id: 'crowbar', qty: [1, 1], weight: 4 },
+          { id: 'gas_mask', qty: [1, 1], weight: 2 }
+        ]
+      },
+      {
+        id: 'waystation',
+        name: 'Collapsed Waystation',
+        risk: 'High Risk',
+        riskClass: 'risk-high',
+        art: 'loc_waystation',
+        epCost: 1,
+        energyCost: 20,
+        xpRange: [65, 100],
+        creditRange: [100, 195],
+        dangerChance: 0.62,
+        dmgRange: [13, 25],
+        radChance: 0.45,
+        radAmount: 6,
+        desc: 'A ruined concrete shelter. Rare pre-war finds await if you survive the dangers.',
+        encounters: 'Feral infected, veteran bandits and collapsing masonry.',
+        lootTable: [
+          { id: 'scrap_gear', qty: [1, 3], weight: 22 },
+          { id: 'circuit_board', qty: [1, 2], weight: 18 },
+          { id: 'medkit', qty: [1, 1], weight: 14 },
+          { id: 'rad_purge', qty: [1, 1], weight: 12 },
+          { id: 'dog_tag', qty: [1, 2], weight: 14 },
+          { id: 'pistol_9mm', qty: [1, 1], weight: 8 },
+          { id: 'amber_shard', qty: [1, 1], weight: 6 },
+          { id: 'tactical_vest', qty: [1, 1], weight: 3 },
+          { id: 'scrap_ak', qty: [1, 1], weight: 3 }
+        ]
+      }
+    ];
+
+    const RECIPES = [
+      { id: 'bandage', qty: 1, cost: { scrap_metal: 2, copper_wire: 1 }, label: 'Craft Clean Bandage' },
+      { id: 'medkit', qty: 1, cost: { scrap_metal: 4, circuit_board: 1, copper_wire: 2 }, label: 'Craft Field Medkit' },
+      { id: 'crowbar', qty: 1, cost: { scrap_metal: 6, scrap_gear: 2 }, label: 'Forge Iron Crowbar' },
+      { id: 'steel_helmet', qty: 1, cost: { scrap_metal: 8, scrap_gear: 2 }, label: 'Forge Steel Helmet' }
+    ];
+
+    const TRADER_STOCK = ['bandage', 'water', 'energy_drink', 'rad_purge', 'medkit', 'crowbar', 'gas_mask'];
+
+    // =========================================================
+    // 3. GAME STATE & PERSISTENCE
+    // =========================================================
+    const SAVE_KEY = 'afterfall_rpg_save_v1';
+    const ENERGY_REGEN_SEC = 300; // +1 every 5 mins
+    const EP_REGEN_SEC = 1200;    // +1 every 20 mins
+
+    function createInitialState() {
+      const now = Date.now();
+      return {
+        name: 'ZIZYX',
+        title: 'Survivor',
+        origin: 'Scavenger',
+        spec: 'Tinkerer',
+        hp: 100,
+        maxHp: 100,
+        energy: 85,
+        maxEnergy: 100,
+        radiation: 5,
+        level: 1,
+        xp: 0,
+        xpToNext: 100,
+        credits: 1250,
+        ep: 5,
+        maxEp: 5,
+        skillPoints: 0,
+        stats: {
+          power: 12,
+          toughness: 14,
+          agility: 12,
+          perception: 11,
+          intelligence: 10
+        },
+        equipped: {
+          weapon: 'combat_knife',
+          armor: null,
+          head: null,
+          utility: null
+        },
+        inventory: [
+          { id: 'reinforced_jacket', qty: 1 },
+          { id: 'tactical_pack', qty: 1 },
+          { id: 'steel_helmet', qty: 1 },
+          { id: 'gas_mask', qty: 1 },
+          { id: 'medkit', qty: 2 },
+          { id: 'bandage', qty: 3 },
+          { id: 'pain_relief', qty: 1 },
+          { id: 'energy_drink', qty: 2 },
+          { id: 'water', qty: 3 },
+          { id: 'canned_food', qty: 2 },
+          { id: 'scrap_metal', qty: 12 },
+          { id: 'copper_wire', qty: 6 },
+          { id: 'scrap_gear', qty: 4 },
+          { id: 'circuit_board', qty: 3 },
+          { id: 'pistol_9mm', qty: 1 },
+          { id: 'dog_tag', qty: 1 },
+          { id: 'amber_shard', qty: 1 }
+        ],
+        dailyExpeditions: 0,
+        dailyClaimed: false,
+        totalExpeditions: 0,
+        selectedLocation: 'relay',
+        selectedItem: 'reinforced_jacket',
+        invFilter: 'all',
+        lastExpeditionResult: null,
+        activity: [
+          { text: 'Welcome back, ZIZYX. Systems online.', time: 'Just now', tone: 'info' },
+          { text: 'You found: Scrap Metal (2)', time: '2m ago', tone: 'good' },
+          { text: 'Completed daily check-in (+50 Credits)', time: '5m ago', tone: 'good' }
+        ],
+        lastEnergyTick: now,
+        lastEpTick: now
+      };
+    }
+
+    let state = loadState();
+    let activeTab = 'overview';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        return { ...createInitialState(), ...parsed };
+      } catch {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    }
+
+    // =========================================================
+    // 4. DERIVED BONUSES & TIMERS
+    // =========================================================
+    function getDerived() {
+      let armor = 0;
+      let drPct = 0;
+      let powerBonus = 0;
+      let radResistPct = 0;
+      let lootBonusPct = state.stats.perception * 1.2;
+      let extraSlots = 0;
+      let maxHpBonus = 0;
+
+      Object.values(state.equipped).forEach(itemId => {
+        if (!itemId || !ITEMS[itemId]) return;
+        const s = ITEMS[itemId].stats || {};
+        armor += s.armor || 0;
+        drPct += s.drPct || 0;
+        powerBonus += s.powerBonus || 0;
+        radResistPct += s.radResistPct || 0;
+        lootBonusPct += s.lootBonusPct || 0;
+        extraSlots += s.extraSlots || 0;
+        maxHpBonus += s.maxHpBonus || 0;
+      });
+
+      const effectiveMaxHp = state.maxHp + maxHpBonus;
+      const totalPower = state.stats.power + powerBonus;
+      const totalDr = Math.min(75, Math.round(drPct + armor * 0.45 + state.stats.toughness * 0.5));
+      const maxSlots = 50 + extraSlots;
+
+      return {
+        armor,
+        totalDr,
+        totalPower,
+        powerBonus,
+        radResistPct: Math.min(80, radResistPct),
+        lootBonusPct: Math.round(lootBonusPct),
+        maxSlots,
+        effectiveMaxHp
+      };
+    }
+
+    function processRegen() {
+      const now = Date.now();
+      let changed = false;
+
+      // Energy regen: +1 every 5 mins
+      if (state.energy >= state.maxEnergy) {
+        state.lastEnergyTick = now;
+      } else {
+        const elapsedSec = Math.floor((now - state.lastEnergyTick) / 1000);
+        if (elapsedSec >= ENERGY_REGEN_SEC) {
+          const gained = Math.floor(elapsedSec / ENERGY_REGEN_SEC);
+          state.energy = Math.min(state.maxEnergy, state.energy + gained);
+          state.lastEnergyTick += gained * ENERGY_REGEN_SEC * 1000;
+          if (state.energy >= state.maxEnergy) state.lastEnergyTick = now;
+          changed = true;
+        }
+      }
+
+      // Expedition Points regen: +1 every 20 mins
+      if (state.ep >= state.maxEp) {
+        state.lastEpTick = now;
+      } else {
+        const elapsedSec = Math.floor((now - state.lastEpTick) / 1000);
+        if (elapsedSec >= EP_REGEN_SEC) {
+          const gained = Math.floor(elapsedSec / EP_REGEN_SEC);
+          state.ep = Math.min(state.maxEp, state.ep + gained);
+          state.lastEpTick += gained * EP_REGEN_SEC * 1000;
+          if (state.ep >= state.maxEp) state.lastEpTick = now;
+          addActivity(`Expedition points regenerated (${state.ep}/${state.maxEp})`, 'good');
+          changed = true;
+        }
+      }
+
+      if (changed) saveState();
+      return changed;
+    }
+
+    function formatCountdown(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, '0')}m ${String(rem).padStart(2, '0')}s`;
+    }
+
+    function getEnergyTimerText() {
+      if (state.energy >= state.maxEnergy) return 'Full';
+      const rem = ENERGY_REGEN_SEC - Math.floor((Date.now() - state.lastEnergyTick) / 1000);
+      return formatCountdown(rem);
+    }
+
+    function getEpTimerText() {
+      if (state.ep >= state.maxEp) return 'Full';
+      const rem = EP_REGEN_SEC - Math.floor((Date.now() - state.lastEpTick) / 1000);
+      return formatCountdown(rem);
+    }
+
+    // =========================================================
+    // 5. CORE GAME ACTIONS
+    // =========================================================
+    function addActivity(text, tone = 'info') {
+      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.activity.unshift({ text, time: nowStr, tone });
+      if (state.activity.length > 15) state.activity.pop();
+    }
+
+    function showToast(msg, warn = false) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = `toast ${warn ? 'warn' : ''}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function addItemToInventory(itemId, qty = 1) {
+      const existing = state.inventory.find(i => i.id === itemId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.inventory.push({ id: itemId, qty });
+      }
+    }
+
+    function removeItemFromInventory(itemId, qty = 1) {
+      const idx = state.inventory.findIndex(i => i.id === itemId);
+      if (idx === -1) return false;
+      state.inventory[idx].qty -= qty;
+      if (state.inventory[idx].qty <= 0) {
+        state.inventory.splice(idx, 1);
+        // If equipped and ran out, clear slot
+        Object.keys(state.equipped).forEach(slot => {
+          if (state.equipped[slot] === itemId) state.equipped[slot] = null;
+        });
+      }
+      return true;
+    }
+
+    function getItemQty(itemId) {
+      return state.inventory.find(i => i.id === itemId)?.qty || 0;
+    }
+
+    function grantXp(amount) {
+      state.xp += amount;
+      let leveled = false;
+      while (state.xp >= state.xpToNext) {
+        state.xp -= state.xpToNext;
+        state.level += 1;
+        state.xpToNext = Math.round(state.xpToNext * 1.35);
+        state.skillPoints += 2;
+        const d = getDerived();
+        state.hp = d.effectiveMaxHp;
+        state.energy = state.maxEnergy;
+        leveled = true;
+        addActivity(`LEVEL UP! Reached Level ${state.level} (+2 Stat Points)`, 'good');
+        showToast(`🎉 Level Up! You reached Level ${state.level} (+2 Stat Points)`);
+      }
+      return leveled;
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function rollLootItem(table, lootBonusPct) {
+      // Slightly boost rarer items via perception/gear bonus
+      const weighted = table.map((entry, idx) => {
+        const rarityBoost = idx >= table.length - 3 ? 1 + (lootBonusPct / 100) : 1;
+        return { ...entry, effWeight: entry.weight * rarityBoost };
+      });
+      const total = weighted.reduce((sum, e) => sum + e.effWeight, 0);
+      let roll = Math.random() * total;
+      for (const entry of weighted) {
+        roll -= entry.effWeight;
+        if (roll <= 0) {
+          return { id: entry.id, qty: randInt(entry.qty[0], entry.qty[1]) };
+        }
+      }
+      const fallback = table[0];
+      return { id: fallback.id, qty: 1 };
+    }
+
+    function startExpedition(locId) {
+      const loc = LOCATIONS.find(l => l.id === locId);
+      if (!loc) return;
+
+      if (state.ep < loc.epCost) {
+        showToast('Not enough Expedition Points! Wait for regen or check System.', true);
+        return;
+      }
+      if (state.energy < loc.energyCost) {
+        showToast(`Need ${loc.energyCost} Energy! Use water/food or wait for regen.`, true);
+        return;
+      }
+      if (state.hp <= 10) {
+        showToast('Health critically low! Use a Medkit or Bandage before exploring.', true);
+        return;
+      }
+
+      const d = getDerived();
+
+      // Deduct costs & restart regen timers if previously full
+      if (state.ep === state.maxEp) state.lastEpTick = Date.now();
+      if (state.energy === state.maxEnergy) state.lastEnergyTick = Date.now();
+      state.ep -= loc.epCost;
+      state.energy -= loc.energyCost;
+
+      // Roll XP & Credits
+      const xpGain = randInt(loc.xpRange[0], loc.xpRange[1]);
+      const creditGain = randInt(loc.creditRange[0], loc.creditRange[1]);
+      state.credits += creditGain;
+
+      // Roll 2 loot drops (or 3 with high Perception/loot bonus)
+      const dropsCount = Math.random() * 100 < (20 + d.lootBonusPct) ? 3 : 2;
+      const lootGained = [];
+      for (let i = 0; i < dropsCount; i++) {
+        const drop = rollLootItem(loc.lootTable, d.lootBonusPct);
+        addItemToInventory(drop.id, drop.qty);
+        const existing = lootGained.find(g => g.id === drop.id);
+        if (existing) existing.qty += drop.qty;
+        else lootGained.push(drop);
+      }
+
+      // Encounter / Hazard check (mitigated by Agility & Power)
+      const dodgeMitigation = Math.min(0.28, (state.stats.agility + d.totalPower * 0.4) * 0.008);
+      const effDanger = Math.max(0.08, loc.dangerChance - dodgeMitigation);
+      let hpLost = 0;
+      let radGain = 0;
+      let encounterText = 'Clean sweep! You scavenged the area undetected.';
+
+      if (Math.random() < effDanger) {
+        const rawDmg = randInt(loc.dmgRange[0], loc.dmgRange[1]);
+        hpLost = Math.max(2, Math.round(rawDmg * (1 - d.totalDr / 100)));
+        state.hp = Math.max(1, state.hp - hpLost);
+        encounterText = `Ambush! Fought off hostiles (-${hpLost} HP after ${d.totalDr}% armor/DR).`;
+      }
+
+      if (Math.random() < loc.radChance) {
+        radGain = Math.max(1, Math.round(loc.radAmount * (1 - d.radResistPct / 100)));
+        state.radiation = Math.min(100, state.radiation + radGain);
+        encounterText += ` Exposed to +${radGain}% radiation.`;
+      }
+
+      state.totalExpeditions += 1;
+      state.dailyExpeditions += 1;
+
+      let dailyBonusMsg = '';
+      if (state.dailyExpeditions >= 1 && !state.dailyClaimed) {
+        state.dailyClaimed = true;
+        state.credits += 150;
+        dailyBonusMsg = 'Daily Objective Complete! (+150 Credits)';
+        addActivity(dailyBonusMsg, 'good');
+      }
+
+      grantXp(xpGain);
+
+      const lootSummary = lootGained.map(l => `${ITEMS[l.id].name} x${l.qty}`).join(', ');
+      addActivity(`${loc.name}: Found ${lootSummary} (+${xpGain} XP, +${creditGain} Cr)`, hpLost > 0 ? 'warn' : 'good');
+
+      state.lastExpeditionResult = {
+        locName: loc.name,
+        xpGain,
+        creditGain,
+        hpLost,
+        radGain,
+        encounterText,
+        lootGained,
+        dailyBonusMsg
+      };
+
+      saveState();
+      renderAll();
+      showToast(`Scavenged ${loc.name}: +${xpGain} XP, +${creditGain} Credits`, hpLost > 0);
+    }
+
+    function selectItem(itemId, openMobileModal = false) {
+      state.selectedItem = itemId;
+      saveState();
+      renderInventory();
+      if (openMobileModal && window.innerWidth < 920) {
+        document.getElementById('mobileInspectorBody').innerHTML = renderInspectorHtml(itemId);
+        openModal('itemModal');
+      }
+    }
+
+    function useOrEquipItem(itemId) {
+      const item = ITEMS[itemId];
+      if (!item || getItemQty(itemId) <= 0) return;
+      const d = getDerived();
+
+      if (item.category === 'equipment') {
+        const slot = item.slot;
+        if (state.equipped[slot] === itemId) {
+          state.equipped[slot] = null;
+          addActivity(`Unequipped ${item.name}`, 'info');
+          showToast(`Unequipped ${item.name}`);
+        } else {
+          state.equipped[slot] = itemId;
+          addActivity(`Equipped ${item.name}`, 'good');
+          showToast(`Equipped ${item.name} in ${slot.toUpperCase()} slot`);
+        }
+        // Clamp HP if maxHp dropped
+        const newD = getDerived();
+        if (state.hp > newD.effectiveMaxHp) state.hp = newD.effectiveMaxHp;
+      } else if (item.category === 'consumable') {
+        const ef = item.effects || {};
+        let usedNotes = [];
+
+        if (ef.hp) {
+          if (state.hp >= d.effectiveMaxHp && !ef.energy && !ef.rad) {
+            showToast('Health is already full!', true);
+            return;
+          }
+          const before = state.hp;
+          state.hp = Math.min(d.effectiveMaxHp, state.hp + ef.hp);
+          usedNotes.push(`+${state.hp - before} HP`);
+        }
+        if (ef.energy) {
+          if (state.energy >= state.maxEnergy && !ef.hp && !ef.rad) {
+            showToast('Energy is already full!', true);
+            return;
+          }
+          const before = state.energy;
+          state.energy = Math.min(state.maxEnergy, state.energy + ef.energy);
+          usedNotes.push(`+${state.energy - before} Energy`);
+        }
+        if (ef.rad) {
+          const before = state.radiation;
+          state.radiation = Math.max(0, state.radiation + ef.rad);
+          usedNotes.push(`-${before - state.radiation}% Rad`);
+        }
+
+        removeItemFromInventory(itemId, 1);
+        addActivity(`Used ${item.name} (${usedNotes.join(', ')})`, 'good');
+        showToast(`Used ${item.name}: ${usedNotes.join(', ')}`);
+      }
+
+      saveState();
+      renderAll();
+      if (document.getElementById('itemModal').classList.contains('open')) {
+        if (getItemQty(itemId) > 0) {
+          document.getElementById('mobileInspectorBody').innerHTML = renderInspectorHtml(itemId);
+        } else {
+          closeModal('itemModal');
+        }
+      }
+    }
+
+    function sellItem(itemId) {
+      const item = ITEMS[itemId];
+      if (!item || getItemQty(itemId) <= 0) return;
+      const sellVal = Math.max(5, Math.round(item.value * 0.6));
+      removeItemFromInventory(itemId, 1);
+      state.credits += sellVal;
+      addActivity(`Sold ${item.name} for ${sellVal} Credits`, 'info');
+      showToast(`Sold ${item.name} (+${sellVal} Credits)`);
+      saveState();
+      renderAll();
+      if (document.getElementById('itemModal').classList.contains('open')) {
+        if (getItemQty(itemId) > 0) {
+          document.getElementById('mobileInspectorBody').innerHTML = renderInspectorHtml(itemId);
+        } else {
+          closeModal('itemModal');
+        }
+      }
+    }
+
+    function allocateStat(statKey) {
+      if (state.skillPoints <= 0) return;
+      state.stats[statKey] += 1;
+      state.skillPoints -= 1;
+      addActivity(`Trained ${statKey.toUpperCase()} to ${state.stats[statKey]}`, 'good');
+      showToast(`${statKey.toUpperCase()} increased to ${state.stats[statKey]}!`);
+      saveState();
+      renderAll();
+    }
+
+    function craftRecipe(recipeIdx) {
+      const rec = RECIPES[recipeIdx];
+      if (!rec) return;
+      for (const [matId, needed] of Object.entries(rec.cost)) {
+        if (getItemQty(matId) < needed) {
+          showToast(`Missing ${ITEMS[matId].name} (${getItemQty(matId)}/${needed})`, true);
+          return;
+        }
+      }
+      for (const [matId, needed] of Object.entries(rec.cost)) {
+        removeItemFromInventory(matId, needed);
+      }
+      addItemToInventory(rec.id, rec.qty);
+      addActivity(`Crafted ${ITEMS[rec.id].name} x${rec.qty}`, 'good');
+      showToast(`🛠 Crafted ${ITEMS[rec.id].name}!`);
+      saveState();
+      renderAll();
+      renderWorkshopModal();
+    }
+
+    function buyFromTrader(itemId) {
+      const item = ITEMS[itemId];
+      if (!item) return;
+      if (state.credits < item.value) {
+        showToast(`Need ${item.value} Credits!`, true);
+        return;
+      }
+      state.credits -= item.value;
+      addItemToInventory(itemId, 1);
+      addActivity(`Bought ${item.name} (-${item.value} Credits)`, 'info');
+      showToast(`Purchased ${item.name}`);
+      saveState();
+      renderAll();
+      renderTraderModal();
+    }
+
+    function demoRefill() {
+      state.energy = state.maxEnergy;
+      state.ep = state.maxEp;
+      state.hp = getDerived().effectiveMaxHp;
+      state.lastEnergyTick = Date.now();
+      state.lastEpTick = Date.now();
+      addActivity('Field Rest: Health, Energy & EP restored', 'good');
+      showToast('⚡ Health, Energy & Expedition Points refilled!');
+      saveState();
+      renderAll();
+      closeModal('helpModal');
+    }
+
+    function resetGame() {
+      if (!confirm('Reset all Afterfall progress and inventory?')) return;
+      state = createInitialState();
+      saveState();
+      renderAll();
+      closeModal('helpModal');
+      showToast('Save data reset.');
+    }
+
+    // =========================================================
+    // 6. UI NAVIGATION & MODALS
+    // =========================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === `tab-${tab}`);
+      });
+      renderAll();
+    }
+
+    function openModal(id) {
+      if (id === 'workshopModal') renderWorkshopModal();
+      if (id === 'traderModal') renderTraderModal();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // =========================================================
+    // 7. RENDER FUNCTIONS
+    // =========================================================
+    function renderHud() {
+      const d = getDerived();
+      const hpPct = Math.round((state.hp / d.effectiveMaxHp) * 100);
+      const enPct = Math.round((state.energy / state.maxEnergy) * 100);
+      const xpPct = Math.round((state.xp / state.xpToNext) * 100);
+      const epPct = Math.round((state.ep / state.maxEp) * 100);
+
+      document.getElementById('hudStats').innerHTML = `
+        <div class="hud-pill">
+          <div class="hud-pill-top">
+            <span class="hud-label"><span style="color:var(--red)">♥</span> Health</span>
+            <span class="hud-val">${state.hp}/${d.effectiveMaxHp}</span>
+          </div>
+          <div class="mini-bar"><div class="mini-bar-fill fill-hp" style="width:${hpPct}%"></div></div>
+          <div class="hud-sub">DR ${d.totalDr}%</div>
+        </div>
+
+        <div class="hud-pill">
+          <div class="hud-pill-top">
+            <span class="hud-label"><span style="color:var(--yellow)">⚡</span> Energy</span>
+            <span class="hud-val">${state.energy}/${state.maxEnergy}</span>
+          </div>
+          <div class="mini-bar"><div class="mini-bar-fill fill-en" style="width:${enPct}%"></div></div>
+          <div class="hud-sub" id="hudEnergyTimer">+1 in ${getEnergyTimerText()}</div>
+        </div>
+
+        <div class="hud-pill">
+          <div class="hud-pill-top">
+            <span class="hud-label"><span style="color:var(--amber)">☢</span> Rad</span>
+            <span class="hud-val">${state.radiation}%</span>
+          </div>
+          <div class="mini-bar"><div class="mini-bar-fill fill-rad" style="width:${state.radiation}%"></div></div>
+          <div class="hud-sub">Resist ${d.radResistPct}%</div>
+        </div>
+
+        <div class="hud-pill">
+          <div class="hud-pill-top">
+            <span class="hud-label">Lvl ${state.level}</span>
+            <span class="hud-val">${state.xp}/${state.xpToNext}</span>
+          </div>
+          <div class="mini-bar"><div class="mini-bar-fill fill-xp" style="width:${xpPct}%"></div></div>
+          <div class="hud-sub">${state.skillPoints > 0 ? `+${state.skillPoints} Stat Pts!` : 'XP Progress'}</div>
+        </div>
+
+        <div class="hud-pill">
+          <div class="hud-pill-top">
+            <span class="hud-label"><span style="color:var(--yellow)">🪙</span> Credits</span>
+            <span class="hud-val">${state.credits.toLocaleString()}</span>
+          </div>
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:100%;background:#7c6522"></div></div>
+          <div class="hud-sub">Scrap Scrip</div>
+        </div>
+
+        <div class="hud-pill">
+          <div class="hud-pill-top">
+            <span class="hud-label"><span style="color:var(--green-bright)">🧭</span> EP</span>
+            <span class="hud-val">${state.ep}/${state.maxEp}</span>
+          </div>
+          <div class="mini-bar"><div class="mini-bar-fill fill-ep" style="width:${epPct}%"></div></div>
+          <div class="hud-sub" id="hudEpTimer">+1 in ${getEpTimerText()}</div>
+        </div>
+      `;
+
+      document.getElementById('navEpBadge').textContent = state.ep;
+      const spBadge = document.getElementById('navSpBadge');
+      if (state.skillPoints > 0) {
+        spBadge.style.display = 'inline-block';
+        spBadge.textContent = state.skillPoints;
+      } else {
+        spBadge.style.display = 'none';
+      }
+    }
+
+    function renderSurvivorSidebar() {
+      const d = getDerived();
+      return `
+        <div class="panel">
+          <div class="panel-body">
+            <div class="survivor-card-top">
+              <div class="avatar-frame">${SVGS.survivor}</div>
+              <div class="survivor-meta">
+                <h2>${state.name}</h2>
+                <div class="survivor-role">Level ${state.level} ${state.title}</div>
+                <div class="survivor-origin">Origin: ${state.origin} &bull; ${state.spec}</div>
+              </div>
+            </div>
+            <div class="mini-attr-list">
+              <div class="mini-attr-row"><span>Power</span><span>${d.totalPower}</span></div>
+              <div class="mini-attr-row"><span>Toughness</span><span>${state.stats.toughness}</span></div>
+              <div class="mini-attr-row"><span>Agility</span><span>${state.stats.agility}</span></div>
+              <div class="mini-attr-row"><span>Perception</span><span>${state.stats.perception}</span></div>
+              <div class="mini-attr-row"><span>Intelligence</span><span>${state.stats.intelligence}</span></div>
+              <div class="mini-attr-row"><span>Armor</span><span>${d.armor}</span></div>
+            </div>
+            <button class="btn btn-secondary btn-sm btn-block" style="margin-top:10px" onclick="switchTab('character')">View Character Profile</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOverview() {
+      const hasGearEquipped = Object.values(state.equipped).filter(Boolean).length >= 2;
+      const epDots = Array.from({ length: state.maxEp }, (_, i) => `<span class="ep-dot ${i < state.ep ? 'filled' : ''}"></span>`).join('');
+
+      document.getElementById('tab-overview').innerHTML = `
+        <div class="desktop-grid-overview">
+          <!-- Left Column -->
+          <div class="stack-md">
+            ${renderSurvivorSidebar()}
+            <div class="panel desktop-only">
+              <div class="panel-header"><div class="panel-title">Quick Links</div></div>
+              <div class="panel-body stack-sm">
+                <button class="btn btn-secondary btn-sm" onclick="openModal('workshopModal')">🛠 Field Workshop</button>
+                <button class="btn btn-secondary btn-sm" onclick="openModal('traderModal')">⚖ Wasteland Trader</button>
+                <button class="btn btn-secondary btn-sm" onclick="switchTab('inventory')">🎒 Open Backpack</button>
+                <button class="btn btn-secondary btn-sm" onclick="openModal('helpModal')">⚙ Terminal / Help</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Column -->
+          <div class="stack-md">
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title">Survivor Overview</div>
+                <span style="font-size:11px;color:var(--green-bright);font-weight:600;">${state.dailyClaimed ? 'Daily Complete ✓' : 'Daily Active'}</span>
+              </div>
+              <div class="panel-body stack-md">
+                <p style="font-size:13px;color:var(--text-muted);">
+                  Welcome back, <strong style="color:#fff">${state.name}</strong>. The wasteland is dangerous, but there is still hope.
+                </p>
+
+                <div class="ep-box">
+                  <div>
+                    <div style="font-size:12px;color:var(--text-muted);font-weight:600;">EXPEDITION POINTS</div>
+                    <div style="font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;line-height:1.1;">${state.ep} / ${state.maxEp}</div>
+                    <div class="ep-dots">${epDots}</div>
+                  </div>
+                  <div style="text-align:right;font-size:11px;color:var(--text-muted);">
+                    <div>Next Energy: <strong style="color:var(--yellow)" id="ovEnergyTimer">${getEnergyTimerText()}</strong></div>
+                    <div style="margin-top:3px;">Next Point: <strong style="color:var(--green-bright)" id="ovEpTimer">${getEpTimerText()}</strong></div>
+                    <div style="margin-top:3px;color:var(--text-dim);">+1 EP / 20m &bull; +1 EN / 5m</div>
+                  </div>
+                </div>
+
+                <div style="background:var(--bg-panel-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
+                    <span><strong>🎯 Daily Objective:</strong> Complete 1 expedition (+150 Cr)</span>
+                    <span style="color:${state.dailyClaimed ? 'var(--green-bright)' : 'var(--text-muted)'}">${Math.min(1, state.dailyExpeditions)} / 1</span>
+                  </div>
+                  <div class="mini-bar"><div class="mini-bar-fill fill-xp" style="width:${state.dailyExpeditions >= 1 ? 100 : 0}%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div class="panel-title">Explore the Wasteland</div>
+                <button class="btn btn-secondary btn-sm" onclick="switchTab('explore')">View All →</button>
+              </div>
+              <div class="panel-body">
+                <div class="overview-loc-cards stack-sm">
+                  ${LOCATIONS.map(loc => `
+                    <div style="background:var(--bg-panel-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px;display:flex;flex-direction:column;gap:7px;">
+                      <div style="height:68px;border-radius:4px;overflow:hidden;border:1px solid var(--border);">${SVGS[loc.art]}</div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+                        <strong style="font-family:'Rajdhani',sans-serif;font-size:15px;">${loc.name}</strong>
+                        <span class="risk-badge ${loc.riskClass}" style="font-size:10px;padding:1px 6px;">${loc.risk.replace(' Risk','')}</span>
+                      </div>
+                      <div style="font-size:11px;color:var(--text-muted);flex:1;">${loc.desc}</div>
+                      <button class="btn btn-primary btn-sm btn-block" onclick="state.selectedLocation='${loc.id}';switchTab('explore')">
+                        Explore (${loc.epCost} EP, ${loc.energyCost} EN)
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="stack-md">
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Recent Activity</div></div>
+              <div class="panel-body">
+                ${state.activity.slice(0, 6).map(act => `
+                  <div class="activity-item">
+                    <span style="color:${act.tone === 'warn' ? 'var(--amber)' : act.tone === 'good' ? '#9ae384' : 'var(--text-main)'}">${act.text}</span>
+                    <span style="color:var(--text-dim);font-size:11px;white-space:nowrap;">${act.time}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Next Goals</div></div>
+              <div class="panel-body">
+                <div class="goal-item">
+                  <span class="goal-check ${state.totalExpeditions >= 1 ? 'done' : ''}">${state.totalExpeditions >= 1 ? '✓' : ''}</span>
+                  <span>Complete 1 expedition (${Math.min(1, state.totalExpeditions)}/1)</span>
+                </div>
+                <div class="goal-item">
+                  <span class="goal-check ${hasGearEquipped ? 'done' : ''}">${hasGearEquipped ? '✓' : ''}</span>
+                  <span>Equip 2+ pieces of gear</span>
+                </div>
+                <div class="goal-item">
+                  <span class="goal-check ${state.level >= 2 ? 'done' : ''}">${state.level >= 2 ? '✓' : ''}</span>
+                  <span>Reach Survivor Level 2</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" style="border-color:rgba(227,184,43,0.3);">
+              <div class="panel-body" style="font-size:12px;color:var(--text-muted);">
+                <strong style="color:var(--yellow);">💡 Game Tip:</strong> Equip your <em>Reinforced Jacket</em> and <em>Gas Mask</em> in the Inventory tab before tackling High Risk zones!
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExplore() {
+      const loc = LOCATIONS.find(l => l.id === state.selectedLocation) || LOCATIONS[0];
+      const epDots = Array.from({ length: state.maxEp }, (_, i) => `<span class="ep-dot ${i < state.ep ? 'filled' : ''}"></span>`).join('');
+      const res = state.lastExpeditionResult;
+
+      document.getElementById('tab-explore').innerHTML = `
+        <div class="desktop-grid-explore">
+          <!-- Locations List -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">🧭 Exploration Zones</div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+                <span class="ep-dots" style="margin:0">${epDots}</span>
+                <strong>${state.ep}/${state.maxEp} EP</strong>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="location-list">
+                ${LOCATIONS.map(item => `
+                  <div class="location-card ${item.id === loc.id ? 'selected' : ''}" onclick="state.selectedLocation='${item.id}';renderExplore();">
+                    <div class="location-thumb">${SVGS[item.art]}</div>
+                    <div class="location-info">
+                      <div class="location-top">
+                        <span class="location-name">${item.name}</span>
+                        <span class="risk-badge ${item.riskClass}">${item.risk}</span>
+                      </div>
+                      <p class="location-desc">${item.desc}</p>
+                      <div class="location-meta">
+                        <div class="cost-tags">
+                          <span class="cost-tag">🧭 ${item.epCost} EP</span>
+                          <span class="cost-tag" style="color:var(--yellow)">⚡ ${item.energyCost} EN</span>
+                          <span class="cost-tag" style="color:var(--green-bright)">+${item.xpRange[0]}-${item.xpRange[1]} XP</span>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();state.selectedLocation='${item.id}';startExpedition('${item.id}')">
+                          Explore
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              ${res ? `
+                <div class="expedition-result ${res.hpLost > 0 ? 'hurt' : ''}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-family:'Rajdhani',sans-serif;font-size:16px;color:#fff;">LAST EXPEDITION: ${res.locName.toUpperCase()}</strong>
+                    <span style="font-size:12px;color:var(--green-bright);font-weight:600;">+${res.xpGain} XP &bull; +${res.creditGain} Cr</span>
+                  </div>
+                  <p style="font-size:12px;color:${res.hpLost > 0 ? '#f6b065' : 'var(--text-muted)'};margin-bottom:8px;">${res.encounterText}</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    ${res.lootGained.map(l => `
+                      <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:4px;padding:4px 8px;display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+                        <span style="width:20px;height:20px;display:inline-block;">${SVGS[ITEMS[l.id].icon]}</span>
+                        <span>${ITEMS[l.id].name} <strong>x${l.qty}</strong></span>
+                      </div>
+                    `).join('')}
+                  </div>
+                  ${res.dailyBonusMsg ? `<div style="margin-top:6px;font-size:12px;color:var(--yellow);">★ ${res.dailyBonusMsg}</div>` : ''}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Expedition Details Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">Expedition Details</div>
+              <span class="risk-badge ${loc.riskClass}">${loc.risk}</span>
+            </div>
+            <div class="panel-body stack-md">
+              <div style="height:128px;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);">${SVGS[loc.art]}</div>
+
+              <div>
+                <h3 style="font-size:21px;color:#fff;">${loc.name}</h3>
+                <p style="font-size:12px;color:var(--text-muted);margin-top:3px;">${loc.desc}</p>
+              </div>
+
+              <div style="background:var(--bg-panel-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;font-size:12px;">
+                <div class="stat-line"><span style="color:var(--text-muted)">Point Cost</span><strong>${loc.epCost} EP</strong></div>
+                <div class="stat-line"><span style="color:var(--text-muted)">Energy Cost</span><strong style="color:var(--yellow)">${loc.energyCost} Energy</strong></div>
+                <div class="stat-line"><span style="color:var(--text-muted)">XP Reward</span><strong style="color:var(--green-bright)">${loc.xpRange[0]} – ${loc.xpRange[1]} XP</strong></div>
+                <div class="stat-line"><span style="color:var(--text-muted)">Credit Find</span><strong style="color:var(--yellow)">${loc.creditRange[0]} – ${loc.creditRange[1]} Cr</strong></div>
+              </div>
+
+              <div>
+                <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;">Potential Loot Rolls</div>
+                <div class="reward-grid-mini">
+                  ${loc.lootTable.map(entry => {
+                    const it = ITEMS[entry.id];
+                    return `<div class="reward-chip" title="${it.name}">${SVGS[it.icon]}</div>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div style="font-size:12px;color:var(--text-muted);">
+                <strong style="color:var(--text-main)">☠ Possible Encounters:</strong><br/>
+                ${loc.encounters}
+              </div>
+
+              <button class="btn btn-primary btn-block" onclick="startExpedition('${loc.id}')" ${state.ep < loc.epCost || state.energy < loc.energyCost ? 'disabled' : ''}>
+                🧭 Start Expedition (${loc.epCost} EP &bull; ${loc.energyCost} EN)
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCharacter() {
+      const d = getDerived();
+      const slotsMeta = [
+        { key: 'weapon', label: 'Weapon' },
+        { key: 'armor', label: 'Body Armor' },
+        { key: 'head', label: 'Headgear' },
+        { key: 'utility', label: 'Pack / Utility' }
+      ];
+
+      const attrMeta = [
+        { key: 'power', label: 'Power', desc: 'Improves combat readiness & reduces ambush severity.' },
+        { key: 'toughness', label: 'Toughness', desc: 'Increases passive Damage Resistance (+0.5% per point).' },
+        { key: 'agility', label: 'Agility', desc: 'Helps evade ambushes and wasteland traps.' },
+        { key: 'perception', label: 'Perception', desc: 'Boosts rare loot roll odds (+1.2% per point).' },
+        { key: 'intelligence', label: 'Intelligence', desc: 'Enhances scavenging efficiency & tactical survival.' }
+      ];
+
+      document.getElementById('tab-character').innerHTML = `
+        <div class="desktop-grid-character">
+          <div class="stack-md">
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Survivor Dossier</div></div>
+              <div class="panel-body stack-md">
+                <div class="survivor-card-top">
+                  <div class="avatar-frame" style="width:76px;height:76px;">${SVGS.survivor}</div>
+                  <div>
+                    <h2 style="font-size:24px;">${state.name}</h2>
+                    <div class="survivor-role">Level ${state.level} ${state.title}</div>
+                    <div class="survivor-origin">Origin: ${state.origin} &bull; ${state.spec}</div>
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Expeditions Completed: <strong>${state.totalExpeditions}</strong></div>
+                  </div>
+                </div>
+
+                <div style="background:var(--bg-panel-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;">
+                  <div class="stat-line"><span style="color:var(--text-muted)">Max Health</span><strong>${d.effectiveMaxHp}</strong></div>
+                  <div class="stat-line"><span style="color:var(--text-muted)">Total Combat Power</span><strong>${d.totalPower} <span style="color:var(--green-bright)">(+${d.powerBonus} gear)</span></strong></div>
+                  <div class="stat-line"><span style="color:var(--text-muted)">Total Armor</span><strong>${d.armor}</strong></div>
+                  <div class="stat-line"><span style="color:var(--text-muted)">Damage Resistance</span><strong style="color:var(--green-bright)">${d.totalDr}%</strong></div>
+                  <div class="stat-line"><span style="color:var(--text-muted)">Radiation Resistance</span><strong style="color:var(--amber)">${d.radResistPct}%</strong></div>
+                  <div class="stat-line"><span style="color:var(--text-muted)">Rare Loot Bonus</span><strong style="color:var(--blue)">+${d.lootBonusPct}%</strong></div>
+                  <div class="stat-line"><span style="color:var(--text-muted)">Carry Capacity</span><strong>${state.inventory.length} / ${d.maxSlots}</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header"><div class="panel-title">Equipped Gear</div></div>
+              <div class="panel-body">
+                <div class="equip-slots-grid">
+                  ${slotsMeta.map(s => {
+                    const itemId = state.equipped[s.key];
+                    const item = itemId ? ITEMS[itemId] : null;
+                    return `
+                      <div class="equip-slot-card" onclick="${item ? `selectItem('${item.id}', true);switchTab('inventory')` : `switchTab('inventory')`}">
+                        <div class="equip-slot-icon">${item ? SVGS[item.icon] : '<span style="color:var(--text-dim);font-size:16px;">+</span>'}</div>
+                        <div style="min-width:0;">
+                          <div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;">${s.label}</div>
+                          <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:${item ? '#fff' : 'var(--text-muted)'}">
+                            ${item ? item.name : 'Empty Slot'}
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">Core Attributes</div>
+              <span style="font-size:12px;font-weight:600;color:${state.skillPoints > 0 ? 'var(--green-bright)' : 'var(--text-muted)'};">
+                Available Points: ${state.skillPoints}
+              </span>
+            </div>
+            <div class="panel-body stack-sm">
+              ${attrMeta.map(a => `
+                <div class="attr-train-row">
+                  <div>
+                    <div style="font-weight:700;font-size:14px;">${a.label} <span style="font-family:'Rajdhani',sans-serif;font-size:17px;color:var(--green-bright);margin-left:6px;">${state.stats[a.key]}</span></div>
+                    <div style="font-size:11px;color:var(--text-muted);">${a.desc}</div>
+                  </div>
+                  <button class="btn btn-primary btn-sm" onclick="allocateStat('${a.key}')" ${state.skillPoints <= 0 ? 'disabled' : ''}>
+                    +1 Train
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInspectorHtml(itemId) {
+      const item = ITEMS[itemId];
+      const qty = getItemQty(itemId);
+      if (!item || qty <= 0) {
+        return `<p style="color:var(--text-muted);font-size:13px;">Select an item from your inventory to inspect stats and actions.</p>`;
+      }
+
+      const isEquipped = item.slot && state.equipped[item.slot] === item.id;
+      const rarityClass = `text-${item.rarity}`;
+      const statLines = [];
+
+      if (item.stats) {
+        if (item.stats.armor) statLines.push(['Armor', `+${item.stats.armor}`]);
+        if (item.stats.drPct) statLines.push(['Damage Resistance', `+${item.stats.drPct}%`]);
+        if (item.stats.powerBonus) statLines.push(['Combat Power', `+${item.stats.powerBonus}`]);
+        if (item.stats.maxHpBonus) statLines.push(['Max Health', `+${item.stats.maxHpBonus}`]);
+        if (item.stats.radResistPct) statLines.push(['Radiation Resistance', `+${item.stats.radResistPct}%`]);
+        if (item.stats.extraSlots) statLines.push(['Carry Slots', `+${item.stats.extraSlots}`]);
+        if (item.stats.lootBonusPct) statLines.push(['Rare Loot Bonus', `+${item.stats.lootBonusPct}%`]);
+      }
+      if (item.effects) {
+        if (item.effects.hp) statLines.push(['Restores Health', `+${item.effects.hp}`]);
+        if (item.effects.energy) statLines.push(['Restores Energy', `+${item.effects.energy}`]);
+        if (item.effects.rad) statLines.push(['Radiation Change', `${item.effects.rad}%`]);
+      }
+      statLines.push(['Weight', `${item.weight} kg`]);
+      statLines.push(['Sell Value', `${Math.max(5, Math.round(item.value * 0.6))} Credits`]);
+
+      const actionLabel = item.category === 'equipment'
+        ? (isEquipped ? 'Unequip' : 'Equip')
+        : (item.category === 'consumable' ? 'Use Item' : null);
+
+      return `
+        <div class="inspector-preview">
+          <div class="inspector-art">${SVGS[item.icon]}</div>
+          <div>
+            <h3 style="font-size:20px;color:#fff;line-height:1.1;">${item.name}</h3>
+            <div style="font-size:12px;text-transform:capitalize;margin-top:3px;">
+              <span style="color:var(--text-muted)">${item.category}</span> &bull;
+              <span class="${rarityClass}" style="font-weight:600;">${item.rarity}</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Owned: <strong>${qty}</strong> ${isEquipped ? '<span style="color:var(--green-bright)">&bull; EQUIPPED</span>' : ''}</div>
+          </div>
+        </div>
+
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">${item.desc}</p>
+
+        <div style="background:var(--bg-panel-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;margin-bottom:12px;">
+          ${statLines.map(([k, v]) => `<div class="stat-line"><span style="color:var(--text-muted)">${k}</span><strong>${v}</strong></div>`).join('')}
+        </div>
+
+        <div class="stack-sm">
+          ${actionLabel ? `<button class="btn btn-primary btn-block" onclick="useOrEquipItem('${item.id}')">${actionLabel}</button>` : ''}
+          <button class="btn btn-secondary btn-sm btn-block" onclick="sellItem('${item.id}')" ${isEquipped && qty === 1 ? 'disabled' : ''}>
+            🪙 Sell 1 (+${Math.max(5, Math.round(item.value * 0.6))} Credits)
+          </button>
+        </div>
+      `;
+    }
+
+    function renderInventory() {
+      const d = getDerived();
+      const filters = [
+        { key: 'all', label: 'All' },
+        { key: 'equipment', label: 'Equipment' },
+        { key: 'consumable', label: 'Consumables' },
+        { key: 'material', label: 'Materials' },
+        { key: 'valuable', label: 'Valuables' }
+      ];
+
+      const filtered = state.inventory.filter(entry => {
+        const it = ITEMS[entry.id];
+        if (!it) return false;
+        return state.invFilter === 'all' || it.category === state.invFilter;
+      });
+
+      // Ensure selectedItem points to something valid if current selection disappeared
+      if (!state.selectedItem || getItemQty(state.selectedItem) <= 0) {
+        state.selectedItem = filtered[0]?.id || state.inventory[0]?.id || null;
+      }
+
+      const minGridSlots = Math.max(24, Math.ceil(filtered.length / 6) * 6);
+      const emptyCount = Math.max(0, minGridSlots - filtered.length);
+
+      document.getElementById('tab-inventory').innerHTML = `
+        <div class="desktop-grid-inventory">
+          <!-- Left Sidebar (Desktop) -->
+          <div class="stack-md desktop-only">
+            ${renderSurvivorSidebar()}
+          </div>
+
+          <!-- Center Grid -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">🎒 Inventory</div>
+              <div style="font-size:12px;color:var(--text-muted);">
+                Slots: <strong style="color:#fff">${state.inventory.length} / ${d.maxSlots}</strong>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="inv-filters">
+                ${filters.map(f => `
+                  <button class="filter-pill ${state.invFilter === f.key ? 'active' : ''}" onclick="state.invFilter='${f.key}';renderInventory();">
+                    ${f.label}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="inv-grid">
+                ${filtered.map(entry => {
+                  const it = ITEMS[entry.id];
+                  const isEquipped = it.slot && state.equipped[it.slot] === it.id;
+                  const isSelected = state.selectedItem === it.id;
+                  return `
+                    <div class="inv-slot rarity-${it.rarity} ${isSelected ? 'selected' : ''}" onclick="selectItem('${it.id}', true)" title="${it.name}">
+                      ${isEquipped ? '<span class="inv-equipped-tag">EQP</span>' : ''}
+                      ${SVGS[it.icon]}
+                      <span class="inv-qty">${entry.qty}</span>
+                    </div>
+                  `;
+                }).join('')}
+                ${Array.from({ length: emptyCount }, () => `<div class="inv-slot empty"></div>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Inspector (Desktop) -->
+          <div class="panel desktop-only">
+            <div class="panel-header"><div class="panel-title">Item Inspector</div></div>
+            <div class="panel-body">
+              ${renderInspectorHtml(state.selectedItem)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWorkshopModal() {
+      document.getElementById('workshopBody').innerHTML = `
+        <div class="stack-sm">
+          <p style="font-size:12px;color:var(--text-muted);">Combine salvaged materials into field medical gear and equipment.</p>
+          ${RECIPES.map((rec, idx) => {
+            const outItem = ITEMS[rec.id];
+            const canCraft = Object.entries(rec.cost).every(([m, q]) => getItemQty(m) >= q);
+            return `
+              <div style="background:var(--bg-panel-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div style="width:40px;height:40px;background:var(--bg-slot);border:1px solid var(--border);border-radius:4px;padding:4px;flex-shrink:0;">${SVGS[outItem.icon]}</div>
+                  <div>
+                    <div style="font-weight:600;font-size:13px;">${outItem.name}</div>
+                    <div style="font-size:11px;color:var(--text-muted);">
+                      ${Object.entries(rec.cost).map(([m, q]) => {
+                        const owned = getItemQty(m);
+                        return `<span style="color:${owned >= q ? '#8ee374' : '#e67c7c'}">${ITEMS[m].name} (${owned}/${q})</span>`;
+                      }).join(' &bull; ')}
+                    </div>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="craftRecipe(${idx})" ${canCraft ? '' : 'disabled'}>Craft</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderTraderModal() {
+      document.getElementById('traderBody').innerHTML = `
+        <div class="stack-sm">
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span style="color:var(--text-muted);">Purchase supplies with Wasteland Credits.</span>
+            <strong style="color:var(--yellow)">🪙 ${state.credits.toLocaleString()} Cr</strong>
+          </div>
+          ${TRADER_STOCK.map(id => {
+            const it = ITEMS[id];
+            return `
+              <div style="background:var(--bg-panel-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div style="width:38px;height:38px;background:var(--bg-slot);border:1px solid var(--border);border-radius:4px;padding:4px;flex-shrink:0;">${SVGS[it.icon]}</div>
+                  <div>
+                    <div style="font-weight:600;font-size:13px;">${it.name}</div>
+                    <div style="font-size:11px;color:var(--text-muted);">${it.desc.slice(0, 56)}...</div>
+                  </div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="buyFromTrader('${it.id}')" ${state.credits < it.value ? 'disabled' : ''}>
+                  ${it.value} Cr
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderHud();
+      if (activeTab === 'overview') renderOverview();
+      if (activeTab === 'explore') renderExplore();
+      if (activeTab === 'character') renderCharacter();
+      if (activeTab === 'inventory') renderInventory();
+    }
+
+    // =========================================================
+    // 8. LIVE 1-SECOND TICK LOOP
+    // =========================================================
+    processRegen();
+    renderAll();
+
+    setInterval(() => {
+      const gainedSomething = processRegen();
+      if (gainedSomething) {
+        renderAll();
+      } else {
+        // Lightweight timer text update without re-rendering whole DOM
+        const enTxt = getEnergyTimerText();
+        const epTxt = getEpTimerText();
+        const hudEn = document.getElementById('hudEnergyTimer');
+        const hudEp = document.getElementById('hudEpTimer');
+        const ovEn = document.getElementById('ovEnergyTimer');
+        const ovEp = document.getElementById('ovEpTimer');
+        if (hudEn) hudEn.textContent = enTxt === 'Full' ? 'Maxed' : `+1 in ${enTxt}`;
+        if (hudEp) hudEp.textContent = epTxt === 'Full' ? 'Maxed' : `+1 in ${epTxt}`;
+        if (ovEn) ovEn.textContent = enTxt;
+        if (ovEp) ovEp.textContent = epTxt;
+      }
+
+      const clockEl = document.getElementById('footerClock');
+      if (clockEl) {
+        const now = new Date();
+        clockEl.textContent = `${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • 15 Apr 2035`;
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
+```
